@@ -31,14 +31,16 @@
     var canvas = document.getElementById("unity-canvas");
     var msg = document.getElementById("msg");
     var buildUrl = "Build";
+    // số phiên bản đổi mỗi lần dựng: gắn vào đường dẫn để trình duyệt / Cloudflare không dùng lại tệp cũ lẫn với tệp mới
+    var ver = "?v=" + encodeURIComponent("2026.1130.1712");
     var config = {
-      dataUrl: buildUrl + "/Web.data.unityweb",
-      frameworkUrl: buildUrl + "/Web.framework.js.unityweb",
-      codeUrl: buildUrl + "/Web.wasm.unityweb",
+      dataUrl: buildUrl + "/Web.data.unityweb" + ver,
+      frameworkUrl: buildUrl + "/Web.framework.js.unityweb" + ver,
+      codeUrl: buildUrl + "/Web.wasm.unityweb" + ver,
       streamingAssetsUrl: "StreamingAssets",
       companyName: "ThuToMau",
       productName: "Thú Tô Màu",
-      productVersion: "0.1.0",
+      productVersion: "2026.1130.1712",
       autoSyncPersistentDataPath: true,
       devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
       matchWebGLToCanvasSize: true,
@@ -48,7 +50,7 @@
     document.addEventListener("gesturestart", function (e) { e.preventDefault(); });
     document.addEventListener("contextmenu", function (e) { e.preventDefault(); });
     var s = document.createElement("script");
-    s.src = buildUrl + "/Web.loader.js";
+    s.src = buildUrl + "/Web.loader.js" + ver;
     s.onload = function () {
       createUnityInstance(canvas, config, function (p) {
         document.getElementById("fill").style.width = Math.round(p * 100) + "%";
